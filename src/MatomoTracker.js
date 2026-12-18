@@ -350,22 +350,38 @@ class MatomoTracker {
     const lang = data.lang;
     delete data.lang;
 
+    const headers = [
+      ['Accept', 'application/json'],
+      ['Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8'],
+    ];
+
+    if (lang !== undefined && lang !== null) {
+      headers.push(['Accept-Language', String(lang)]);
+    }
+
+    const params = {
+      idsite: this.siteId,
+      rec: 1,
+      apiv: 1,
+      ...(this.userId ? { uid: this.userId } : {}),
+      send_image: 0,
+      ...data,
+      ...this.userInfo,
+    };
+
+    // Older React Native versions expect an object in the URLSearchParams constructor.
+    const body = new URLSearchParams(
+      Object.fromEntries(
+        Object.entries(params)
+          .filter(([, value]) => value !== undefined && value !== null)
+          .map(([key, value]) => [key, String(value)])
+      )
+    ).toString();
+
     const fetchObj = {
       method: 'POST',
-      headers: {
-        Accept: 'application/json',
-        'Accept-Language': lang,
-        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
-      },
-      body: new URLSearchParams({
-        idsite: this.siteId,
-        rec: 1,
-        apiv: 1,
-        ...(this.userId ? { uid: this.userId } : {}),
-        send_image: 0,
-        ...data,
-        ...this.userInfo,
-      }).toString()
+      headers,
+      body
     };
 
     return fetch(this.trackerUrl, fetchObj)
