@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [v0.3.4]
+
+Fix Matomo tracking on Expo SDK 56 and later
+
+### Fixed
+
+- omitted `null` and `undefined` values from tracking requests so Expo can send them
+- preserved form field names on older React Native versions ([#34](https://github.com/donni106/matomo-tracker-react-native/pull/34))
+
 ## [v0.3.3]
 
 Adjust tracking methods
